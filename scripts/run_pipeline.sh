@@ -3,6 +3,7 @@
 PROJECT="$HOME/load_forecast"
 LOG="$PROJECT/logs/pipeline.log"
 cd "$PROJECT" || exit 1
+mkdir -p "$PROJECT/logs" "$PROJECT/reports"
 
 echo "===== Pipeline started: $(date '+%Y-%m-%d %H:%M:%S') =====" >> "$LOG"
 
