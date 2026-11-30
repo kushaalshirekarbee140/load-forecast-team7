@@ -1,0 +1,3 @@
+Model | MAE (kW) | RMSE (kW) | MAPE (%)
+Baseline (same hour yesterday) | 20.69 | 36.39 | 22.12
+Linear regression | 17.63 | 20.93 | 25.14
