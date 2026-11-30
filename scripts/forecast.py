@@ -8,7 +8,7 @@ from sklearn.linear_model import LinearRegression
 
 df = pd.read_csv("data/campus_load_simulated.csv", parse_dates=["timestamp"])
 df["hour"] = df["timestamp"].dt.hour
-df["weekend"] = (df["timestamp"].dt.dayofweek >= 5).astype(int)
+df["weekend"] = (df["timestamp"].dt.day_of_week >= 5).astype(int)
 
 # ---- Cleaning: remove spikes/dips (|z| > 3), then fill gaps by interpolation
 grp = df.groupby(["hour", "weekend"])["load_kw"]
@@ -17,11 +17,12 @@ df.loc[z.abs() > 3, "load_kw"] = np.nan
 df["load_kw"] = df["load_kw"].interpolate()
 
 def make_features(d):
-    h = pd.get_dummies(d["hour"], prefix="h").reindex(
-        columns=[f"h_{i}" for i in range(24)], fill_value=0).astype(float)
-    h["weekend"] = d["weekend"].astype(float)
-    h["temperature_c"] = d["temperature_c"]
-    return h
+    # separate hourly profile for weekdays and weekends (48 profiles) + temperature
+    slot = d["hour"] + 24 * d["weekend"]
+    f = pd.get_dummies(slot, prefix="s").reindex(
+        columns=[f"s_{i}" for i in range(48)], fill_value=0).astype(float)
+    f["temperature_c"] = d["temperature_c"]
+    return f
 
 # ---- Train / test split: last 7 days (168 h) are the test set
 split = len(df) - 168
@@ -51,7 +52,7 @@ with open("reports/metrics.txt", "w") as f:
 start = df["timestamp"].iloc[-1] + pd.Timedelta(hours=1)
 fut = pd.DataFrame({"timestamp": pd.date_range(start, periods=24, freq="h")})
 fut["hour"] = fut["timestamp"].dt.hour
-fut["weekend"] = (fut["timestamp"].dt.dayofweek >= 5).astype(int)
+fut["weekend"] = (fut["timestamp"].dt.day_of_week >= 5).astype(int)
 fut["temperature_c"] = df["temperature_c"].iloc[-24:].to_numpy()
 fut["forecast_kw"] = np.round(model.predict(make_features(fut)), 2)
 fut[["timestamp", "forecast_kw"]].to_csv("reports/forecast_next_24h.csv", index=False)
