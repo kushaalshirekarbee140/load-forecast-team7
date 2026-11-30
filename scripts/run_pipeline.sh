@@ -14,7 +14,7 @@ else
 fi
 
 # Run each stage; stop if one fails
-for step in generate_data.py detect_anomalies.py forecast.py; do
+for step in generate_data.py detect_anomalies.py forecast.py run_tests.py; do
     if python3 "scripts/$step" >> "$LOG" 2>&1; then
         echo "OK: $step" >> "$LOG"
     else

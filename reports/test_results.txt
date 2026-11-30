@@ -1,0 +1,13 @@
+ID | Type | Test case | Expected | Obtained | Result
+T1 | Normal | Dataset row count (90 days x 24 h) | 2160 | 2160 | PASS
+T2 | Normal | Required columns present | 4 columns | 4 columns | PASS
+T3 | Normal | Forecast has 24 hourly values | 24 | 24 | PASS
+T4 | Boundary | Occupancy within 0-100 % | 0 to 100 | 0.0 to 98.8 | PASS
+T5 | Boundary | Forecast positive and below 1.2 x historical max | 0 to 260 kW | 45 to 198 kW | PASS
+T6 | Abnormal | All missing readings are logged | 4 MISSING lines | 4 MISSING lines | PASS
+T7 | Abnormal | Injected spikes (6) are detected | >= 5 SPIKE lines | 8 SPIKE lines | PASS
+T8 | Accuracy | Regression MAPE below 10 % | < 10 % | 7.27 % | PASS
+T9 | Accuracy | Regression MAE lower than baseline | < 20.69 kW | 5.79 kW | PASS
+T10 | Automation | No failed step in pipeline log | 0 FAILED | 0 FAILED | PASS
+
+10/10 tests passed

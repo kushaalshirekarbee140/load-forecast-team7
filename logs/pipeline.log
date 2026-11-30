@@ -79,3 +79,87 @@ Linear regression | 5.79 | 7.23 | 7.27
 Next-24h forecast saved. Peak: 197.86 kW
 OK: forecast.py
 ===== Pipeline finished: 2026-11-30 19:34:04 =====
+===== Pipeline started: 2026-11-30 19:41:22 =====
+NETWORK: data source reachable
+/home/Kushaal_Shirekar/load_forecast/scripts/generate_data.py:10: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  dow = ts.dayofweek.to_numpy()   # 0 = Monday, 6 = Sunday
+Saved 2160 rows to data/campus_load_simulated.csv
+Missing load values: 4
+                 timestamp  load_kw  temperature_c  occupancy_pct
+count                 2160  2156.00        2160.00        2160.00
+mean   2026-09-14 23:30:00   102.66          27.96          33.77
+min    2026-08-01 00:00:00    22.89          22.10           0.00
+25%    2026-08-23 11:45:00    50.16          25.20           5.10
+50%    2026-09-14 23:30:00    84.14          28.00          17.55
+75%    2026-10-07 11:15:00   178.20          30.70          81.20
+max    2026-10-29 23:00:00   216.97          33.90          98.80
+std                    NaN    60.08           2.95          34.64
+OK: generate_data.py
+/home/Kushaal_Shirekar/load_forecast/scripts/detect_anomalies.py:6: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  df["weekend"] = df["timestamp"].dt.dayofweek >= 5
+Anomalies found: 12
+OK: detect_anomalies.py
+Model | MAE (kW) | RMSE (kW) | MAPE (%)
+Baseline (same hour yesterday) | 20.69 | 36.39 | 22.12
+Linear regression | 5.79 | 7.23 | 7.27
+
+Next-24h forecast saved. Peak: 197.86 kW
+OK: forecast.py
+ID | Type | Test case | Expected | Obtained | Result
+T1 | Normal | Dataset row count (90 days x 24 h) | 2160 | 2160 | PASS
+T2 | Normal | Required columns present | 4 columns | 4 columns | PASS
+T3 | Normal | Forecast has 24 hourly values | 24 | 24 | PASS
+T4 | Boundary | Occupancy within 0-100 % | 0 to 100 | 0.0 to 98.8 | PASS
+T5 | Boundary | Forecast positive and below 1.2 x historical max | 0 to 260 kW | 45 to 198 kW | PASS
+T6 | Abnormal | All missing readings are logged | 4 MISSING lines | 4 MISSING lines | PASS
+T7 | Abnormal | Injected spikes (6) are detected | >= 5 SPIKE lines | 8 SPIKE lines | PASS
+T8 | Accuracy | Regression MAPE below 10 % | < 10 % | 7.27 % | PASS
+T9 | Accuracy | Regression MAE lower than baseline | < 20.69 kW | 5.79 kW | PASS
+T10 | Automation | No failed step in pipeline log | 0 FAILED | 0 FAILED | PASS
+
+10/10 tests passed
+
+OK: run_tests.py
+===== Pipeline finished: 2026-11-30 19:41:26 =====
+===== Pipeline started: 2026-11-30 19:42:00 =====
+NETWORK: data source reachable
+/home/Kushaal_Shirekar/load_forecast/scripts/generate_data.py:10: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  dow = ts.dayofweek.to_numpy()   # 0 = Monday, 6 = Sunday
+Saved 2160 rows to data/campus_load_simulated.csv
+Missing load values: 4
+                 timestamp  load_kw  temperature_c  occupancy_pct
+count                 2160  2156.00        2160.00        2160.00
+mean   2026-09-14 23:30:00   102.66          27.96          33.77
+min    2026-08-01 00:00:00    22.89          22.10           0.00
+25%    2026-08-23 11:45:00    50.16          25.20           5.10
+50%    2026-09-14 23:30:00    84.14          28.00          17.55
+75%    2026-10-07 11:15:00   178.20          30.70          81.20
+max    2026-10-29 23:00:00   216.97          33.90          98.80
+std                    NaN    60.08           2.95          34.64
+OK: generate_data.py
+/home/Kushaal_Shirekar/load_forecast/scripts/detect_anomalies.py:6: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  df["weekend"] = df["timestamp"].dt.dayofweek >= 5
+Anomalies found: 12
+OK: detect_anomalies.py
+Model | MAE (kW) | RMSE (kW) | MAPE (%)
+Baseline (same hour yesterday) | 20.69 | 36.39 | 22.12
+Linear regression | 5.79 | 7.23 | 7.27
+
+Next-24h forecast saved. Peak: 197.86 kW
+OK: forecast.py
+ID | Type | Test case | Expected | Obtained | Result
+T1 | Normal | Dataset row count (90 days x 24 h) | 2160 | 2160 | PASS
+T2 | Normal | Required columns present | 4 columns | 4 columns | PASS
+T3 | Normal | Forecast has 24 hourly values | 24 | 24 | PASS
+T4 | Boundary | Occupancy within 0-100 % | 0 to 100 | 0.0 to 98.8 | PASS
+T5 | Boundary | Forecast positive and below 1.2 x historical max | 0 to 260 kW | 45 to 198 kW | PASS
+T6 | Abnormal | All missing readings are logged | 4 MISSING lines | 4 MISSING lines | PASS
+T7 | Abnormal | Injected spikes (6) are detected | >= 5 SPIKE lines | 8 SPIKE lines | PASS
+T8 | Accuracy | Regression MAPE below 10 % | < 10 % | 7.27 % | PASS
+T9 | Accuracy | Regression MAE lower than baseline | < 20.69 kW | 5.79 kW | PASS
+T10 | Automation | No failed step in pipeline log | 0 FAILED | 2 FAILED | FAIL
+
+9/10 tests passed
+
+OK: run_tests.py
+===== Pipeline finished: 2026-11-30 19:42:04 =====
