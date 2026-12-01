@@ -3,7 +3,7 @@
 | Field | Unit | Meaning | Source | Range |
 |---|---|---|---|---|
 | timestamp | date-time | Hour of reading | Simulated | 2026-08-01 to 2026-10-29 |
-| load_kw | kW | Building electrical demand | Simulated | about 50 to 330 |
+| load_kw | kW | Building electrical demand | Simulated | about 23 to 217 |
 | temperature_c | deg C | Outdoor temperature | Simulated | about 23 to 33 |
 | occupancy_pct | % | Share of building in use | Simulated | 0 to 100 |
 
